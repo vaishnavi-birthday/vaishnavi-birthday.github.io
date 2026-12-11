@@ -435,7 +435,7 @@ const CONFIG = {
     "📸 A hundred happy photos",
     "🌄 Watch a sunset over the valley"
   ],
-  song: { videoId: "vDliUg9gGdA", start: 48 },
+  song: { videoId: "vDliUg9gGdA", start: 48, end: 131 },   // 0:48 → 2:11
   // Lines exactly as given. Words in *stars* get a golden shimmer. "A | B" shows B as a soft second line.
   poem: [
     ["Unki Tareef Mein Kahein Kya, | *Alfaaz* Hi Nahi Hain",
@@ -712,7 +712,7 @@ let player, ytReady = false, wantPlay = false, playing = false;
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player('yt', {
     videoId: CONFIG.song.videoId,
-    playerVars: { start: CONFIG.song.start, playsinline: 1, rel: 0, modestbranding: 1 },
+    playerVars: { start: CONFIG.song.start, end: CONFIG.song.end, playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
       onReady: () => { ytReady = true; if (wantPlay) player.playVideo(); },
       onStateChange: e => setPlaying(e.data === YT.PlayerState.PLAYING)
@@ -733,11 +733,16 @@ function togglePlay() {
   if (!ytReady) { wantPlay = true; $('#playBtn').textContent = 'Loading… 🎶'; return; }
   if (playing) player.pauseVideo();
   else {
-    if (player.getCurrentTime() < CONFIG.song.start - 1) player.seekTo(CONFIG.song.start, true);
+    const ct = player.getCurrentTime();
+    if (ct < CONFIG.song.start - 1 || ct >= CONFIG.song.end - .5) player.seekTo(CONFIG.song.start, true);
     player.playVideo();
   }
 }
 $('#playBtn').addEventListener('click', togglePlay);
+// stop at the end mark even after seeking/replaying
+setInterval(() => {
+  if (ytReady && playing && player.getCurrentTime() >= CONFIG.song.end) { player.pauseVideo(); player.seekTo(CONFIG.song.start, true); player.pauseVideo(); }
+}, 250);
 $('#musicFab').addEventListener('click', togglePlay);
 
 
