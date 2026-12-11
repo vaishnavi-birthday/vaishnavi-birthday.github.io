@@ -46,7 +46,7 @@
   button.ghost { background:#fff; color:var(--pink); box-shadow:inset 0 0 0 2px var(--pink); }
 
   /* hero */
-  .hero { min-height:min(100dvh,900px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:40px; }
+  .hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:40px; }
   .hero .big-lily { width:min(46vw,200px); animation:sway 5s ease-in-out infinite; filter:drop-shadow(0 10px 20px rgba(194,59,108,.25)); }
   @keyframes sway { 50% { transform:rotate(6deg) scale(1.03); } }
   .hero h1 { font-family:'Dancing Script',cursive; font-size:clamp(2.6rem,12vw,4.4rem); color:var(--rose); line-height:1.1; margin-top:12px; }
@@ -100,7 +100,18 @@
 
   /* himachal */
   .himachal { position:relative; background:linear-gradient(180deg,var(--sky),#f4f8fc); border-radius:28px; overflow:hidden; padding:0 0 24px; }
-  .himachal svg.scene { display:block; width:100%; height:auto; }
+  .trip-slides { position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; background:#cfe0f0; }
+  .trip-slides figure { position:absolute; inset:0; margin:0; opacity:0; transition:opacity 1.4s ease; }
+  .trip-slides figure.on { opacity:1; }
+  .trip-slides img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); }
+  .trip-slides figure.on img { animation:kenburns 7s ease-out forwards; }
+  @keyframes kenburns { from { transform:scale(1.02) translate(0,0); } to { transform:scale(1.14) translate(-2%,-2%); } }
+  .trip-slides figcaption { position:absolute; left:12px; bottom:12px; color:#fff; font-weight:600; font-size:.9rem; padding:6px 12px;
+    border-radius:99px; background:rgba(20,40,70,.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+  .trip-slides::after { content:''; position:absolute; inset:auto 0 0; height:30%; background:linear-gradient(transparent,#dbe9f6); pointer-events:none; }
+  .slide-dots { position:absolute; right:12px; bottom:16px; z-index:2; display:flex; gap:6px; }
+  .slide-dots i { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.5); transition:all .3s; }
+  .slide-dots i.on { background:#fff; width:18px; border-radius:4px; }
   .himachal .inner { position:relative; z-index:1; padding:0 18px; }
   .countdown { display:flex; justify-content:center; gap:10px; margin:6px 0 20px; }
   .countdown div { background:#fff; border-radius:14px; padding:10px 6px; min-width:64px; box-shadow:0 4px 12px rgba(93,122,153,.15); }
@@ -244,6 +255,15 @@
   .music-fab.show { display:block; animation:fabIn .4s cubic-bezier(.3,1.6,.5,1); }
   @keyframes fabIn { from { transform:scale(0); } }
 
+  /* full-screen pages that snap into place */
+  body > section { min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+  }
+  .dots { position:fixed; right:8px; top:50%; transform:translateY(-50%); z-index:70; display:flex; flex-direction:column; gap:10px; }
+  .dots button { width:10px; height:10px; min-height:0; padding:0; border-radius:50%; background:rgba(224,90,135,.3); box-shadow:none;
+    transition:all .3s; }
+  .dots button::after { content:''; position:absolute; inset:-8px; }
+  .dots button { position:relative; }
+  .dots button.on { background:var(--pink); height:22px; border-radius:6px; }
   footer { text-align:center; padding:30px 20px calc(30px + env(safe-area-inset-bottom)); opacity:.7; font-size:.9rem; position:relative; z-index:1; }
   .confetti { position:fixed; top:-12px; width:8px; height:14px; z-index:60; pointer-events:none; animation:fall linear forwards; }
   @keyframes fall { to { transform:translateY(105vh) rotate(720deg); } }
@@ -380,16 +400,11 @@
 <!-- Himachal (final section) -->
 <section class="reveal">
   <div class="himachal" id="himachal">
-    <svg class="scene" viewBox="0 0 400 190" aria-hidden="true">
-      <circle cx="320" cy="50" r="22" fill="#ffe6a8"/>
-      <path d="M0,190 L70,80 L110,120 L170,40 L230,125 L280,70 L340,130 L400,90 L400,190Z" fill="#8ea7c2"/>
-      <path d="M170,40 L152,66 L163,62 L172,72 L180,60 L190,64Z M70,80 L58,99 L70,94 L78,102 L84,92Z M280,70 L268,88 L281,84 L290,92Z" fill="#fff"/>
-      <path d="M0,190 L50,130 L100,160 L160,110 L220,165 L290,120 L350,165 L400,140 L400,190Z" fill="#5d7a99"/>
-      <g fill="#3f6b52">
-        <path d="M30,190 l12,-34 l12,34z"/><path d="M60,190 l9,-26 l9,26z"/><path d="M330,190 l12,-36 l12,36z"/>
-        <path d="M362,190 l9,-26 l9,26z"/><path d="M300,190 l8,-22 l8,22z"/>
-      </g>
-    </svg>
+    <div class="trip-slides" id="tripSlides">
+      <figure class="on"><img src="img/himachal-1.jpg" alt="Key Monastery in snowy Spiti, Himachal"><figcaption>Key Monastery, Spiti ❄️</figcaption></figure>
+      <figure><img src="img/himachal-2.jpg" alt="Winding road through snowy Himachal mountains"><figcaption>Roads through the snow 🏔️</figcaption></figure>
+      <div class="slide-dots"><i class="on"></i><i></i></div>
+    </div>
     <div class="inner">
       <div class="player-tag" style="display:inline-block;margin:10px 0 6px">[ S-RANK GATE DETECTED ]</div>
       <h2>Gate: Himachal 🏔️</h2>
@@ -534,7 +549,7 @@ function bloomAt(x, y) {
   document.body.appendChild(s); setTimeout(() => s.remove(), 1700);
 }
 document.addEventListener('pointerdown', e => {
-  if (e.target.closest('button, .candle, .chapter, .bud, li, .envelope')) return;
+  if (e.target.closest('button, nav, #tripSlides, .candle, .chapter, .bud, li, .envelope')) return;
   bloomAt(e.clientX, e.clientY);
 });
 
@@ -552,6 +567,63 @@ function lilyShower(n = 18) {
   for (let i = 0; i < n; i++) setTimeout(() => bloomAt(Math.random()*innerWidth, Math.random()*innerHeight*.8 + 40), i*90);
 }
 setTimeout(() => confetti(isSmall ? 80 : 140), 400);
+
+// ---------- section dots ----------
+const pages = [...document.querySelectorAll('body > section')];
+const dots = document.createElement('nav'); dots.className = 'dots'; document.body.appendChild(dots);
+pages.forEach((sec, i) => {
+  const d = document.createElement('button'); d.setAttribute('aria-label', 'Section ' + (i + 1));
+  d.addEventListener('click', () => sec.scrollIntoView({ behavior:'smooth' }));
+  dots.appendChild(d);
+});
+const dotIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) [...dots.children].forEach((d, i) => d.classList.toggle('on', pages[i] === e.target));
+}), { threshold:.5 });
+pages.forEach(p => dotIO.observe(p));
+
+// ---------- swipe / scroll a little → glide to next section ----------
+let gliding = false;
+function curIndex() {
+  const mid = innerHeight / 2;
+  let idx = 0;
+  pages.forEach((p, i) => { if (p.getBoundingClientRect().top <= mid) idx = i; });
+  return idx;
+}
+function glide(dir, startIdx, startRect) {
+  if (gliding || document.getElementById('sys')) return false;
+  const i = startIdx ?? curIndex(), r = startRect ?? pages[i].getBoundingClientRect();
+  // tall section: let normal scrolling continue until its edge is reached
+  if (dir > 0 && r.bottom > innerHeight + 8) return false;
+  if (dir < 0 && r.top < -8) return false;
+  const target = pages[i + dir];
+  if (!target) return false;
+  gliding = true;
+  const y = dir > 0 ? target.offsetTop : Math.max(0, target.offsetTop + target.offsetHeight - innerHeight);
+  window.scrollTo({ top: y, behavior: 'smooth' });
+  setTimeout(() => gliding = false, 900);
+  return true;
+}
+let tY = 0, tIdx = 0, tRect = null;
+addEventListener('touchstart', e => { tY = e.touches[0].clientY; tIdx = curIndex(); tRect = pages[tIdx].getBoundingClientRect(); }, { passive:true });
+addEventListener('touchend', e => {
+  const dy = tY - e.changedTouches[0].clientY;
+  if (Math.abs(dy) > 35) glide(dy > 0 ? 1 : -1, tIdx, tRect);
+}, { passive:true });
+let wheelAcc = 0, wheelT;
+addEventListener('wheel', e => {
+  if (gliding) { e.preventDefault(); return; }
+  const dir = e.deltaY > 0 ? 1 : -1;
+  const r = pages[curIndex()].getBoundingClientRect();
+  const atEdge = dir > 0 ? r.bottom <= innerHeight + 8 : r.top >= -8;
+  if (!atEdge) return;               // native scroll inside tall section
+  e.preventDefault();
+  wheelAcc += e.deltaY; clearTimeout(wheelT); wheelT = setTimeout(() => wheelAcc = 0, 200);
+  if (Math.abs(wheelAcc) > 30) { wheelAcc = 0; glide(dir); }
+}, { passive:false });
+addEventListener('keydown', e => {
+  if (['ArrowDown','PageDown',' '].includes(e.key) && glide(1)) e.preventDefault();
+  if (['ArrowUp','PageUp'].includes(e.key) && glide(-1)) e.preventDefault();
+});
 
 // ---------- scroll reveal ----------
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold:.12 });
@@ -660,6 +732,15 @@ for (let i = 0; i < (isSmall ? 14 : 24); i++) {
   s.style.animationDuration = (4 + Math.random()*5) + 's'; s.style.animationDelay = -Math.random()*8 + 's';
   him.appendChild(s);
 }
+const slides = [...document.querySelectorAll('#tripSlides figure')], sDots = [...document.querySelectorAll('.slide-dots i')];
+let slideI = 0;
+function showSlide(n) {
+  slideI = (n + slides.length) % slides.length;
+  slides.forEach((f, i) => f.classList.toggle('on', i === slideI));
+  sDots.forEach((d, i) => d.classList.toggle('on', i === slideI));
+}
+let slideT = setInterval(() => showSlide(slideI + 1), 5000);
+$('#tripSlides').addEventListener('click', () => { clearInterval(slideT); showSlide(slideI + 1); slideT = setInterval(() => showSlide(slideI + 1), 5000); });
 function tripTick() {
   const diff = new Date(CONFIG.tripDate) - Date.now(), el = $('#tripCountdown');
   if (diff <= 0) { el.innerHTML = '<div style="padding:12px 18px"><b>🏔️</b><small>Enjoy the mountains!</small></div>'; return; }
